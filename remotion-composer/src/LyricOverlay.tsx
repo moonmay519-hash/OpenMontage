@@ -204,7 +204,7 @@ export const LyricOverlay: React.FC<LyricOverlayProps> = ({
   videoVolume = 1,
   soundtrack,
 }) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const ordered = [...lyrics].sort((a, b) => a.inSeconds - b.inSeconds);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -216,15 +216,12 @@ export const LyricOverlay: React.FC<LyricOverlayProps> = ({
       />
       {soundtrack ? (
         <Soundtrack
-          src={soundtrack.src}
-          volume={soundtrack.volume ?? 1}
-          trimBeforeSeconds={soundtrack.trimBeforeSeconds}
-          trimAfterSeconds={soundtrack.trimAfterSeconds}
-          fadeInSeconds={soundtrack.fadeInSeconds ?? 0.3}
-          fadeOutSeconds={soundtrack.fadeOutSeconds ?? 0.5}
+          track={soundtrack}
+          durationInFrames={durationInFrames}
         />
       ) : null}
-      {ordered.map((l, i) => (
+
+    {ordered.map((l, i) => (
         <LyricLine key={i} lyric={l} nextInSeconds={ordered[i + 1]?.inSeconds} bottomY={bottomY} />
       ))}
     </AbsoluteFill>
