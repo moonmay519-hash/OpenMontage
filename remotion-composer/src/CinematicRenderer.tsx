@@ -419,53 +419,7 @@ export const Soundtrack: React.FC<{
   });
   const fadeOut = interpolate(
     frame,
-    [durationInFrames - fadeOutFrames, durationInFrames],
-    [volume, 0],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    },
-  );
-
-  return (
-    <Audio
-      src={resolveAsset(src)}
-      trimBefore={trimBefore}
-      trimAfter={trimAfter}
-      volume={() => Math.min(fadeIn, fadeOut)}
-    />
-  );
-};
-
-export const calculateCinematicMetadata: CalculateMetadataFunction<CinematicRendererProps> =
-  async ({ props }) => {
-    const totalSeconds =
-      props.scenes.length === 0
-        ? 30
-        : Math.max(
-            ...props.scenes.map((scene) => scene.startSeconds + scene.durationSeconds),
-          );
-
-    return {
-      durationInFrames: Math.max(1, Math.ceil(totalSeconds * FPS)),
-      fps: FPS,
-      width: 1920,
-      height: 1080,
-    };
-  };
-
-export const CinematicRenderer: React.FC<CinematicRendererProps> = ({
-  scenes,
-  titleFontSize = 78,
-  titleWidth = 1320,
-  signalLineCount = 18,
-  soundtrack,
-  music,
-  captions,
-  captionProps,
-}) => {
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+    [durationInFrames - fade Out Framesstyle={{ backgroundColor: "#000000" }}>
       {/* Layer 1: Narration audio */}
       {soundtrack ? (
         <Soundtrack
